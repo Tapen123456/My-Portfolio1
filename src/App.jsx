@@ -1,6 +1,6 @@
 import "./App.css";
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, NavLink, Link, useLocation } from "react-router";
+import { HashRouter, Routes, Route, Link, NavLink, useLocation } from "react-router";
 
 /* =====================================================
    AAFNO DETAILS YAHA BADALNUS
@@ -8,7 +8,7 @@ import { BrowserRouter, Routes, Route, NavLink, Link, useLocation } from "react-
 const name = "Tapen Neupane";
 const job = "Website Designer & Developer";
 const email = "neupanetapendra50@gmail.com";
-const photo = "/tapen1111.jpg";
+const photo = import.meta.env.BASE_URL + "tapen1111.jpg";
 const tagline =
   "I design and build fast, clean websites that help small businesses look professional and get more customers online.";
 
@@ -297,7 +297,7 @@ function Header() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollToTop />
       <Header />
       <main>
@@ -319,8 +319,8 @@ export default function App() {
       </main>
       <footer>
         <p>© 2026 {name}</p>
-               <a href={`mailto:${email}`}>{email}</a>
+        <a href={`mailto:${email}`}>{email}</a>
       </footer>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
